@@ -15,6 +15,12 @@ npx http-server .
 # → http://127.0.0.1:8080 を開く
 ```
 
+## デプロイ
+
+`main` ブランチへのプッシュで GitHub Actions が自動的に GitHub Pages へデプロイします（`.github/workflows/deploy.yml`）。手動実行はリポジトリの Actions タブから `Deploy to GitHub Pages` → `Run workflow` で行えます。
+
+初回のみ、リポジトリの **Settings → Pages → Build and deployment → Source** を **GitHub Actions** に設定する必要があります。
+
 ## ルール
 
 - 二人打ちのツモ切り麻雀（ポン・チー・カンなどの鳴きなし）
