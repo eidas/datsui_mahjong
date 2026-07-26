@@ -83,27 +83,11 @@ function tileEl(t, opts = {}) {
   if (opts.small) div.classList.add('small');
   if (opts.back) {
     div.classList.add('back');
-    return div;
-  }
-  const suit = tileSuit(t);
-  div.classList.add(suit);
-  if (suit === 'honor') {
-    const span = document.createElement('span');
-    span.className = 'honor';
-    const label = tileLabel(t);
-    if (label === '發') span.classList.add('green');
-    if (label === '中') span.classList.add('red');
-    span.textContent = label;
-    div.appendChild(span);
+    div.innerHTML = tileBackSVG();
   } else {
-    const num = document.createElement('span');
-    num.className = 'num';
-    num.textContent = tileNumber(t);
-    const s = document.createElement('span');
-    s.className = 'suit';
-    s.textContent = { man: '萬', pin: '筒', sou: '索' }[suit];
-    div.appendChild(num);
-    div.appendChild(s);
+    div.classList.add(tileSuit(t));
+    div.innerHTML = tileSVG(t);
+    div.title = tileLabel(t);
   }
   return div;
 }
@@ -501,6 +485,8 @@ function startGame() {
 }
 
 /* ---------- イベント登録 ---------- */
+
+injectTileDefs();
 
 $('btn-start').addEventListener('click', startGame);
 $('btn-help').addEventListener('click', () => $('help-overlay').classList.remove('hidden'));
