@@ -94,42 +94,32 @@ body {
 .drawn { min-height: 0; }
 
 .tile {
-  width: 40px;
+  width: 42px;
   height: 56px;
-  background: linear-gradient(#fffdf5, #efe8d8);
-  border: 1px solid #b8ad94;
-  border-bottom: 5px solid #d8a24a;
-  border-radius: 5px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  color: #222;
+  flex-shrink: 0;
   user-select: none;
-  box-shadow: 1px 2px 3px rgba(0,0,0,.45);
+  line-height: 0;
+  filter: drop-shadow(1px 2px 2px rgba(0,0,0,.5));
 }
-.tile .num { font-size: 20px; font-weight: bold; line-height: 1.1; }
-.tile .suit { font-size: 13px; color: #666; }
-.tile .honor { font-size: 24px; font-weight: bold; }
-.tile.man .num { color: #b3342f; }
-.tile.pin .num { color: #1f5fa8; }
-.tile.sou .num { color: #2e7d32; }
-.tile .honor.green { color: #2e7d32; }
-.tile .honor.red { color: #b3342f; }
-
-.tile.clickable { cursor: pointer; transition: transform .08s; }
-.tile.clickable:hover { transform: translateY(-8px); box-shadow: 1px 8px 8px rgba(0,0,0,.5); }
-
-.tile.back {
-  background: linear-gradient(#7a4a1e, #5d3512);
-  border-color: #3d2208;
-  border-bottom: 5px solid #3d2208;
+.tile .tile-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  shape-rendering: geometricPrecision;
 }
-.tile.small { width: 30px; height: 42px; border-bottom-width: 4px; }
-.tile.small .num { font-size: 15px; }
-.tile.small .suit { font-size: 10px; }
-.tile.small .honor { font-size: 18px; }
-.tile.just-discarded { outline: 2px solid #f5c542; }
+
+.tile.clickable { cursor: pointer; transition: transform .08s, filter .08s; }
+.tile.clickable:hover {
+  transform: translateY(-8px);
+  filter: drop-shadow(1px 8px 7px rgba(0,0,0,.55)) brightness(1.06);
+}
+
+.tile.small { width: 31px; height: 41px; }
+.tile.just-discarded .tile-svg {
+  outline: 2px solid #f5c542;
+  outline-offset: -1px;
+  border-radius: 5px;
+}
 
 /* ---------- 捨て牌 ---------- */
 .discards {
@@ -279,6 +269,6 @@ body {
   .char-name { margin-bottom: 0; }
   .speech { flex: 1; margin-top: 0; }
   .speech::before { display: none; }
-  .tile { width: 34px; height: 48px; }
-  .tile .num { font-size: 17px; }
+  .tile { width: 36px; height: 48px; }
+  .tile.small { width: 27px; height: 36px; }
 }
