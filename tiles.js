@@ -223,11 +223,9 @@ function honorKanji(ch, color) {
     font-family="${MINCHO}" font-size="62" font-weight="600" fill="${color}">${ch}</text>`;
 }
 
-// 白：実物と同じく漢字ではなく枠模様
+// 白：実物と同じく何も描かない無地の牌
 function hakuArt() {
-  return `<rect x="17" y="15" width="56" height="80" rx="3" fill="none" stroke="${C.navy}" stroke-width="5"/>
-  <rect x="24.5" y="22.5" width="41" height="65" rx="2" fill="none" stroke="${C.navy}" stroke-width="1.8"/>
-  <path d="M17 15 L26 24 M73 15 L64 24 M17 95 L26 86 M73 95 L64 86" stroke="${C.navy}" stroke-width="2.4" stroke-linecap="round"/>`;
+  return '';
 }
 
 const HONOR_ART = {
