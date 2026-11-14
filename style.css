@@ -6,6 +6,14 @@ body {
   color: #f0ead6;
   min-height: 100vh;
 }
+body.pink-flash::after {
+  content: '';
+  position: fixed; inset: 0;
+  background: radial-gradient(ellipse at center, rgba(255,90,150,.28), rgba(255,40,110,.42));
+  pointer-events: none; z-index: 40;
+  animation: pinkFlashFade .65s ease-out forwards;
+}
+@keyframes pinkFlashFade { from { opacity: 1; } to { opacity: 0; } }
 
 .hidden { display: none !important; }
 .hidden-layer { visibility: hidden; }
@@ -18,21 +26,42 @@ body {
   align-items: center;
   justify-content: center;
   text-align: center;
+  background:
+    radial-gradient(ellipse at 20% 0%, rgba(255,45,120,.22), transparent 55%),
+    radial-gradient(ellipse at 85% 100%, rgba(120,40,180,.28), transparent 55%),
+    radial-gradient(ellipse at center, #2a0f22 0%, #170812 68%, #0b0409 100%);
+  padding: 28px 12px;
 }
+.title-box { max-width: 760px; }
+.title-neon {
+  color: #ff7aa8; letter-spacing: 4px; font-size: 14px; margin-bottom: 10px;
+  text-shadow: 0 0 8px #ff2d78, 0 0 22px rgba(255,45,120,.8);
+  animation: neonFlicker 3.4s infinite;
+}
+@keyframes neonFlicker { 0%,100% { opacity: 1; } 92% { opacity: 1; } 93% { opacity: .55; } 94% { opacity: 1; } 96% { opacity: .7; } 97% { opacity: 1; } }
 .title-box h1 {
   font-size: 64px;
   letter-spacing: 12px;
-  color: #f5c542;
-  text-shadow: 3px 3px 0 #7a1f1f, 6px 6px 12px rgba(0,0,0,.6);
+  color: #ffd76a;
+  text-shadow: 0 0 10px rgba(255,90,150,.9), 0 0 28px rgba(255,45,120,.65), 3px 3px 0 #7a1f3a, 6px 6px 12px rgba(0,0,0,.6);
 }
 .title-box h2 {
   font-size: 24px;
-  margin: 8px 0 24px;
-  color: #e88a8a;
+  margin: 8px 0 14px;
+  color: #ff9ec2;
   letter-spacing: 6px;
+  text-shadow: 0 0 12px rgba(255,45,120,.8);
 }
-.title-desc { line-height: 1.9; margin-bottom: 16px; }
-.title-note { font-size: 12px; color: #b9c8a8; margin-bottom: 28px; }
+.title-char-mini { margin: 4px auto 10px; }
+.title-mini-svg { width: 220px; height: auto; filter: drop-shadow(0 0 14px rgba(255,90,150,.45)); }
+.title-desc { line-height: 1.9; margin-bottom: 14px; }
+.age-warning {
+  border: 2px solid #ff2d78; border-radius: 10px; padding: 10px 14px;
+  color: #ffd7e6; background: rgba(120,10,50,.35); line-height: 1.7;
+  font-weight: bold; font-size: 13px; margin: 0 auto 12px; max-width: 620px;
+  box-shadow: 0 0 18px rgba(255,45,120,.35);
+}
+.title-note { font-size: 12px; color: #d8b7c8; margin-bottom: 22px; }
 
 /* ---------- ボタン ---------- */
 .btn {
@@ -261,6 +290,45 @@ body {
   50% { background-color: rgba(192, 57, 43, .35); }
 }
 
+/* ---------- 脱衣・色気演出 ---------- */
+.char-area { position: relative; }
+.char-frame { position: relative; overflow: visible; }
+.char-frame.strip-shake { animation: stripShake .85s ease-in-out; }
+@keyframes stripShake {
+  0% { transform: translateX(0) rotate(0); }
+  15% { transform: translateX(-5px) rotate(-1.2deg); }
+  30% { transform: translateX(5px) rotate(1deg); }
+  45% { transform: translateX(-4px) rotate(-.8deg) translateY(2px); }
+  60% { transform: translateX(4px) rotate(.6deg); }
+  75% { transform: translateX(-2px) translateY(3px); }
+  100% { transform: translateX(0) rotate(0); }
+}
+.heart-float {
+  position: absolute; z-index: 5; pointer-events: none;
+  color: #ff5a8a; text-shadow: 0 0 8px rgba(255,45,120,.9);
+  animation: heartFloat 1.5s ease-out forwards;
+}
+@keyframes heartFloat {
+  0% { opacity: 0; transform: translateY(6px) scale(.6) rotate(-6deg); }
+  18% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-96px) scale(1.25) rotate(10deg); }
+}
+.speech.emphatic {
+  border: 2px solid #ff5a8a;
+  box-shadow: 0 0 0 3px rgba(255,90,150,.25), 0 6px 18px rgba(0,0,0,.35);
+  animation: speechPop .45s ease-out;
+}
+@keyframes speechPop { 0% { transform: scale(.96); } 60% { transform: scale(1.03); } 100% { transform: scale(1); } }
+/* 呼吸アニメーション：胸部レイヤーのごく subtle な動き（CSSのみ） */
+#layer-dress, #layer-camisole, #layer-bra, #skin-chest-shade {
+  transform-box: fill-box; transform-origin: 50% 35%;
+  animation: breathe 3.4s ease-in-out infinite;
+}
+@keyframes breathe {
+  0%, 100% { transform: scale(1, 1); }
+  50% { transform: scale(1.012, 1.028); }
+}
+
 /* ---------- レスポンシブ ---------- */
 @media (max-width: 900px) {
   .game-layout { flex-direction: column-reverse; }
@@ -272,3 +340,31 @@ body {
   .tile { width: 36px; height: 48px; }
   .tile.small { width: 27px; height: 36px; }
 }
+
+/* ---------- デバッグパネル（デバッグ時のみ表示） ---------- */
+.debug-panel {
+  margin-top: 12px;
+  background: #141018;
+  border: 2px dashed #f5c542;
+  border-radius: 10px;
+  padding: 10px;
+  text-align: left;
+  font-size: 13px;
+}
+.debug-title { color: #f5c542; font-weight: bold; letter-spacing: 2px; margin-bottom: 6px; }
+.debug-current { color: #f0ead6; margin-bottom: 8px; }
+.debug-current span { color: #e8a0c0; font-weight: bold; }
+.debug-buttons { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; }
+.btn.debug-stage-btn, .btn.debug-nav {
+  font-size: 12px;
+  padding: 5px 9px;
+  border-color: #8a7a3a;
+  background: linear-gradient(#3a3418, #26220f);
+}
+.btn.debug-stage-btn.active {
+  border-color: #e8a0c0;
+  background: linear-gradient(#7a2440, #571a2e);
+  color: #fff;
+}
+.debug-note { color: #9a927a; font-size: 11px; line-height: 1.5; }
+body.debug-mode .char-area { outline: 2px dashed rgba(245,197,66,.55); outline-offset: 3px; }

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>脱衣麻雀 〜イカサマ無双〜</title>
+<title>脱衣麻雀 〜イカサマ無双〜 | 大人の雀荘・夜桜</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -11,15 +11,30 @@
 <!-- タイトル画面 -->
 <div id="title-screen" class="screen">
   <div class="title-box">
+    <div class="title-neon">🌙 夜の雀荘 ・ 夜桜 🀄</div>
     <h1>脱衣麻雀</h1>
     <h2>〜イカサマ無双〜</h2>
+    <div class="title-char-mini" aria-hidden="true">
+      <svg viewBox="0 0 240 120" xmlns="http://www.w3.org/2000/svg" class="title-mini-svg">
+        <ellipse cx="120" cy="58" rx="34" ry="36" fill="#f9dfc8"/>
+        <path d="M86 60 Q84 24 120 22 Q156 24 154 60 Q150 44 138 46 Q142 52 136 54 Q130 40 120 42 Q106 42 102 54 Q96 52 100 46 Q90 44 86 60 Z" fill="#5a3d68"/>
+        <circle cx="106" cy="64" r="3" fill="#3a2a45"/><circle cx="134" cy="64" r="3" fill="#3a2a45"/>
+        <ellipse cx="98" cy="76" rx="8" ry="5" fill="#f5a0a0" opacity=".7"/><ellipse cx="142" cy="76" rx="8" ry="5" fill="#f5a0a0" opacity=".7"/>
+        <path d="M92 96 Q120 88 148 96 L150 120 L90 120 Z" fill="#a31621"/>
+        <path d="M120 96 L120 108" stroke="#7a0f18" stroke-width="2"/>
+        <text x="28" y="40" font-size="22" fill="#ff7aa8">♥</text>
+        <text x="196" y="46" font-size="18" fill="#ff7aa8">♥</text>
+      </svg>
+    </div>
     <p class="title-desc">
-      雀士・綾音に二人打ち麻雀で挑め！<br>
-      勝てば相手が一枚脱ぎ、負ければこちらが一枚失う。<br>
-      手元には4種のイカサマアイテム。ただし——バレたら罰ゲームだ。
+      夜の雀荘「夜桜」の看板娘にしてプロ雀士――<b>綾音（26歳）</b>に二人打ち麻雀で挑め！<br>
+      勝てば綾音が一枚脱ぎ、負ければこちらが一枚失う。<br>
+      赤いカクテルドレスからランジェリー、そしてバスタオルまで――全6段階。<br>
+      手元には4種のイカサマアイテム。ただし――バレたら罰ゲームだ。
     </p>
-    <p class="title-note">※本作はお色気コメディ表現を含みます（過激な描写はありません）</p>
-    <button id="btn-start" class="btn btn-big">対局開始</button>
+    <p class="age-warning">⚠ 18歳未満はプレイ不可 ／ 登場人物は全員成人です（綾音は26歳）<br>本作は成人向けのお色気表現を含みます。露骨な裸の描写はありません（最終段階はバスタオル姿まで）。</p>
+    <p class="title-note">※綾音は26歳の成人女性です。学園・制服を題材にした作品ではありません。</p>
+    <button id="btn-start" class="btn btn-big">私は18歳以上です ― 対局開始♥</button>
     <button id="btn-help" class="btn">遊び方</button>
   </div>
 </div>
@@ -69,86 +84,126 @@
     </div>
 
     <div class="char-area">
-      <div class="char-name">綾音 <span id="cpu-stage-icons"></span></div>
+      <div class="char-name">綾音（26）・プロ雀士 <span id="cpu-stage-icons"></span></div>
       <div class="char-frame">
         <svg id="char-svg" viewBox="0 0 240 400" xmlns="http://www.w3.org/2000/svg">
-          <!-- 後ろ髪 -->
+          <!-- 後ろ髪：大人のロングヘア -->
           <path id="hair-back" d="M78 60 Q64 110 70 180 Q72 230 62 262 Q90 252 92 210 L92 120 L148 120 L148 210 Q150 252 178 262 Q168 230 170 180 Q176 110 162 60 Z" fill="#4a3055"/>
           <!-- 素肌（腕・脚・胴・首・頭） -->
           <g id="skin">
-            <!-- 脚 -->
             <path d="M98 235 L96 350 Q96 360 104 360 L112 360 Q118 360 117 350 L116 235 Z" fill="#f6d7bd"/>
             <path d="M124 235 L123 350 Q122 360 128 360 L136 360 Q144 360 144 350 L142 235 Z" fill="#f6d7bd"/>
-            <!-- 足 -->
             <ellipse cx="105" cy="362" rx="12" ry="6" fill="#f6d7bd"/>
             <ellipse cx="135" cy="362" rx="12" ry="6" fill="#f6d7bd"/>
-            <!-- 腕 -->
             <path d="M88 122 Q74 150 76 195 Q77 208 84 207 Q90 206 89 194 Q88 158 98 132 Z" fill="#f6d7bd"/>
             <path d="M152 122 Q166 150 164 195 Q163 208 156 207 Q150 206 151 194 Q152 158 142 132 Z" fill="#f6d7bd"/>
-            <!-- 胴 -->
+            <!-- 胴：自然な胸の曲線の陰影（露骨にしない） -->
             <path d="M92 112 Q120 104 148 112 L146 160 Q142 180 146 200 Q150 225 142 240 L98 240 Q90 225 94 200 Q98 180 94 160 Z" fill="#f6d7bd"/>
-            <!-- 首 -->
+            <path id="skin-chest-shade" d="M100 152 Q110 164 120 160 Q130 164 140 152 Q132 172 120 170 Q108 172 100 152 Z" fill="#eec39f" opacity=".55"/>
+            <path d="M120 132 L120 148" stroke="#e8b98f" stroke-width="1.6" opacity=".6" stroke-linecap="round"/>
             <rect x="112" y="92" width="16" height="24" rx="6" fill="#f6d7bd"/>
-            <!-- 頭 -->
             <ellipse cx="120" cy="62" rx="34" ry="36" fill="#f9dfc8"/>
+            <!-- 大人のアクセサリー：イヤリングとネックレス -->
+            <circle cx="86" cy="84" r="3.5" fill="#f5c542"/><circle cx="154" cy="84" r="3.5" fill="#f5c542"/>
+            <path d="M106 102 Q120 112 134 102" stroke="#f5c542" stroke-width="2" fill="none"/>
+            <circle cx="120" cy="110" r="2.5" fill="#e33d5a"/>
           </g>
 
-          <!-- 下着相当（キャミソール・ショートパンツ）: stage>=1 -->
-          <g id="layer-under">
-            <path d="M98 210 L98 245 Q98 250 104 250 L116 250 L117 228 L123 228 L124 250 L136 250 Q142 250 142 245 L142 210 Z" fill="#8fa3c8"/>
-            <path d="M96 126 L100 122 L112 132 L128 132 L140 122 L144 126 L146 165 Q141 185 145 205 L95 205 Q99 185 94 165 Z" fill="#f7c8d8"/>
-            <path d="M100 123 L110 116 M140 123 L130 116" stroke="#f7c8d8" stroke-width="4" stroke-linecap="round" fill="none"/>
+          <!-- ガーターストッキング: stage>=2 -->
+          <g id="layer-stockings">
+            <path d="M97 262 L96 350 Q96 360 104 360 L112 360 Q118 360 117 350 L117 262 Z" fill="#2b2130" opacity=".88"/>
+            <path d="M124 262 L123 350 Q122 360 128 360 L136 360 Q144 360 144 350 L142 262 Z" fill="#2b2130" opacity=".88"/>
+            <rect x="96" y="258" width="21" height="7" rx="3" fill="#141018"/>
+            <rect x="123" y="258" width="21" height="7" rx="3" fill="#141018"/>
+            <!-- ガーターベルトのストラップ -->
+            <path d="M104 232 L104 260 M136 232 L136 260" stroke="#141018" stroke-width="4"/>
+            <circle cx="104" cy="246" r="3" fill="#c9a227"/><circle cx="136" cy="246" r="3" fill="#c9a227"/>
           </g>
 
-          <!-- ブラウス: stage>=3 -->
-          <g id="layer-blouse">
-            <path d="M90 114 Q120 105 150 114 L148 165 Q143 188 147 212 L93 212 Q97 188 92 165 Z" fill="#ffffff"/>
-            <path d="M90 116 Q76 148 78 196 Q79 206 86 205 Q92 204 91 194 Q90 158 99 134 Z" fill="#ffffff"/>
-            <path d="M150 116 Q164 148 162 196 Q161 206 154 205 Q148 204 149 194 Q150 158 141 134 Z" fill="#ffffff"/>
-            <path d="M112 112 L120 124 L128 112 L124 110 L120 116 L116 110 Z" fill="#d9e2ef"/>
-            <path d="M120 124 L118 150 M120 124 L122 150" stroke="#d9e2ef" stroke-width="2" fill="none"/>
-            <path d="M117 128 L123 128 L121 140 L119 140 Z" fill="#c2434f"/>
+          <!-- ハイヒール: stage>=2 -->
+          <g id="layer-heels">
+            <path d="M92 358 L118 358 L118 366 L100 366 L96 374 L92 374 Z" fill="#7a0f18"/>
+            <path d="M122 358 L148 358 L144 374 L140 374 L136 366 L122 366 Z" fill="#7a0f18"/>
           </g>
 
-          <!-- スカート: stage>=4 -->
+          <!-- ランジェリーショーツ: stage 1..3 -->
+          <g id="layer-shorts">
+            <path d="M96 206 L144 206 L143 248 Q132 254 124 244 L120 232 L116 244 Q108 254 97 248 Z" fill="#2e1a2e"/>
+            <path d="M96 206 Q108 214 120 206 Q132 214 144 206 L144 216 Q132 222 120 216 Q108 222 96 216 Z" fill="#4a2545"/>
+            <path d="M100 248 Q106 242 112 248 Q118 242 124 248 Q130 242 136 248" stroke="#e88ab0" stroke-width="2" fill="none"/>
+            <circle cx="120" cy="212" r="3" fill="#e33d5a"/>
+          </g>
+
+          <!-- レースのブラ: stage 1..2 （谷間・レース模様を強調、露骨な描写なし） -->
+          <g id="layer-bra">
+            <path d="M98 124 L108 132 M142 124 L132 132" stroke="#2e1a2e" stroke-width="4" stroke-linecap="round"/>
+            <path d="M94 132 Q98 162 120 166 L120 132 Q106 124 94 132 Z" fill="#3a1f3a"/>
+            <path d="M146 132 Q142 162 120 166 L120 132 Q134 124 146 132 Z" fill="#3a1f3a"/>
+            <path d="M94 132 Q106 124 120 132 Q134 124 146 132 Q142 142 134 138 Q126 146 120 140 Q114 146 106 138 Q98 142 94 132 Z" fill="#e88ab0" opacity=".85"/>
+            <path d="M120 138 L120 158" stroke="#d9a0b8" stroke-width="1.6"/>
+            <path d="M102 144 Q108 150 114 146 M138 144 Q132 150 126 146" stroke="#e88ab0" stroke-width="1.4" fill="none"/>
+            <circle cx="120" cy="142" r="3.2" fill="#e33d5a"/>
+          </g>
+
+          <!-- サテンのキャミソール: stage 3..4 -->
+          <g id="layer-camisole">
+            <path d="M100 120 L108 130 M140 120 L132 130" stroke="#e8b4c8" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M95 128 Q106 118 120 134 Q134 118 145 128 L147 168 Q143 188 146 208 L94 208 Q97 188 93 168 Z" fill="#e8b4c8"/>
+            <path d="M95 128 Q106 118 120 134 Q134 118 145 128 Q140 140 132 136 Q124 144 120 140 Q116 144 108 136 Q100 140 95 128 Z" fill="#fdf0f4"/>
+            <path d="M120 134 L120 152" stroke="#c97a9a" stroke-width="1.8"/>
+            <path d="M98 156 Q110 168 120 162 Q130 168 142 156 Q134 176 120 174 Q106 176 98 156 Z" fill="#d99ab2" opacity=".55"/>
+            <path d="M94 202 Q107 210 120 202 Q133 210 146 202" stroke="#fdf0f4" stroke-width="3" fill="none"/>
+          </g>
+
+          <!-- ミニスカート（キャミ用）: stage==4 -->
           <g id="layer-skirt">
-            <path d="M94 200 L146 200 L156 252 Q120 262 84 252 Z" fill="#39415e"/>
-            <path d="M100 202 L96 250 M112 203 L110 254 M128 203 L130 254 M140 202 L144 250" stroke="#2b3149" stroke-width="3" fill="none"/>
+            <path d="M93 198 L147 198 L158 250 Q120 262 82 250 Z" fill="#241a2e"/>
+            <path d="M138 200 L150 248" stroke="#120c18" stroke-width="3"/>
+            <path d="M93 204 L147 204" stroke="#e33d5a" stroke-width="3"/>
+            <path d="M100 202 L96 248 M120 204 L120 254 M140 202 L144 248" stroke="#3a2a4a" stroke-width="2" fill="none"/>
           </g>
 
-          <!-- ソックス: stage>=2 -->
-          <g id="layer-socks">
-            <path d="M97 290 L96 350 Q96 360 104 360 L112 360 Q118 360 117 350 L117 290 Z" fill="#39415e"/>
-            <path d="M124 290 L123 350 Q122 360 128 360 L136 360 Q144 360 144 350 L142 290 Z" fill="#39415e"/>
+          <!-- 赤いカクテルドレス: stage>=5 （深いVカット・谷間・スリット） -->
+          <g id="layer-dress">
+            <path d="M92 116 Q104 108 120 138 Q136 108 148 116 L150 168 Q146 196 152 238 Q120 250 88 238 Q94 196 90 168 Z" fill="#a31621"/>
+            <path d="M92 116 Q104 108 120 138 L120 168 Q106 166 96 150 Q90 132 92 116 Z" fill="#c1222e"/>
+            <path d="M148 116 Q136 108 120 138 L120 168 Q134 166 144 150 Q150 132 148 116 Z" fill="#8e121d"/>
+            <path d="M120 138 L120 158" stroke="#5f0a12" stroke-width="2"/>
+            <path d="M100 154 Q110 166 120 160 Q130 166 140 154 Q132 174 120 172 Q108 174 100 154 Z" fill="#7a0f18" opacity=".5"/>
+            <path d="M132 196 L142 238" stroke="#5f0a12" stroke-width="3"/>
+            <path d="M96 122 Q88 150 92 170" stroke="#e88a8a" stroke-width="2" fill="none" opacity=".7"/>
           </g>
 
-          <!-- ブレザー: stage=5 -->
-          <g id="layer-jacket">
-            <path d="M88 112 Q120 102 152 112 L150 170 Q146 195 150 218 L126 218 L120 130 L114 218 L90 218 Q94 195 90 170 Z" fill="#5a4a7a"/>
-            <path d="M88 114 Q72 148 75 198 Q76 209 85 208 Q92 207 91 195 Q90 156 100 132 Z" fill="#5a4a7a"/>
-            <path d="M152 114 Q168 148 165 198 Q164 209 155 208 Q148 207 149 195 Q150 156 140 132 Z" fill="#5a4a7a"/>
-            <path d="M108 112 L120 130 L112 140 L104 118 Z" fill="#463a61"/>
-            <path d="M132 112 L120 130 L128 140 L136 118 Z" fill="#463a61"/>
+          <!-- 黒のボレロ／ジャケット: stage==6 -->
+          <g id="layer-bolero">
+            <path d="M86 110 Q120 100 154 110 L152 152 Q138 142 128 146 L120 124 L112 146 Q102 142 88 152 Z" fill="#1c1622"/>
+            <path d="M86 112 Q70 142 74 182 Q75 194 84 193 Q91 192 90 180 Q89 148 99 128 Z" fill="#1c1622"/>
+            <path d="M154 112 Q170 142 166 182 Q165 194 156 193 Q149 192 150 180 Q151 148 141 128 Z" fill="#1c1622"/>
+            <path d="M104 110 L120 128 L110 142 L100 116 Z" fill="#332842"/>
+            <path d="M136 110 L120 128 L130 142 L140 116 Z" fill="#332842"/>
+            <circle cx="120" cy="146" r="3" fill="#f5c542"/>
           </g>
 
           <!-- バスタオル: stage=0 -->
           <g id="layer-towel">
-            <path d="M94 122 Q120 114 146 122 L150 240 Q120 250 90 240 Z" fill="#fdf3dc"/>
-            <path d="M94 134 Q120 128 146 134" stroke="#f0dfb6" stroke-width="4" fill="none"/>
-            <path d="M91 225 Q120 234 149 225" stroke="#f0dfb6" stroke-width="3" fill="none"/>
+            <path d="M94 130 Q120 120 146 130 L150 242 Q120 252 90 242 Z" fill="#fdf3dc"/>
+            <path d="M94 142 Q120 136 146 142" stroke="#f0dfb6" stroke-width="4" fill="none"/>
+            <path d="M91 226 Q120 235 149 226" stroke="#f0dfb6" stroke-width="3" fill="none"/>
+            <path d="M120 130 L120 142" stroke="#e8cfa0" stroke-width="1.6"/>
           </g>
 
           <!-- 顔 -->
           <g id="face">
             <g id="blush" opacity="0">
-              <ellipse cx="98" cy="76" rx="8" ry="5" fill="#f5a0a0"/>
-              <ellipse cx="142" cy="76" rx="8" ry="5" fill="#f5a0a0"/>
+              <ellipse cx="98" cy="76" rx="9" ry="6" fill="#f06a8a"/>
+              <ellipse cx="142" cy="76" rx="9" ry="6" fill="#f06a8a"/>
             </g>
             <g id="face-normal">
               <ellipse cx="106" cy="64" rx="6" ry="8" fill="#3a2a45"/>
               <ellipse cx="134" cy="64" rx="6" ry="8" fill="#3a2a45"/>
               <circle cx="108" cy="61" r="2" fill="#fff"/>
               <circle cx="136" cy="61" r="2" fill="#fff"/>
+              <path d="M100 54 Q106 51 112 54 M128 54 Q134 51 140 54" stroke="#3a2a45" stroke-width="1.6" fill="none"/>
               <path d="M114 88 Q120 93 126 88" stroke="#b5566a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
             </g>
             <g id="face-flustered" class="hidden-layer">
@@ -159,18 +214,30 @@
             <g id="face-defeat" class="hidden-layer">
               <path d="M100 62 L106 66 L100 70 M112 62 L106 66 M140 62 L134 66 L140 70 M128 62 L134 66" stroke="#3a2a45" stroke-width="2.5" fill="none" stroke-linecap="round"/>
               <ellipse cx="120" cy="90" rx="5" ry="6" fill="#b5566a"/>
+              <path d="M92 48 Q90 58 94 62 Q98 58 92 48 Z" fill="#7ec8e8"/>
             </g>
           </g>
 
-          <!-- 前髪 -->
+          <!-- 前髪：大人の分け目 -->
           <path id="hair-front" d="M86 60 Q84 24 120 22 Q156 24 154 60 Q150 44 138 46 Q142 52 136 54 Q130 40 120 42 Q106 42 102 54 Q96 52 100 46 Q90 44 86 60 Z" fill="#5a3d68"/>
           <path d="M86 58 Q82 76 88 88 Q92 76 92 62 Z" fill="#5a3d68"/>
           <path d="M154 58 Q158 76 152 88 Q148 76 148 62 Z" fill="#5a3d68"/>
-          <!-- リボン -->
-          <path id="hair-ribbon" d="M148 34 L160 26 L158 38 L170 36 L160 46 Z" fill="#c2434f"/>
+          <!-- 大人の髪飾り：金のバレッタ（リボンは廃止） -->
+          <rect id="hair-barrette" x="142" y="30" width="16" height="5" rx="2.5" fill="#f5c542" transform="rotate(24 150 32)"/>
         </svg>
       </div>
       <div id="speech" class="speech">……</div>
+      <!-- デバッグパネル: ビルド時デバッグON（または ?debug=1）の時だけ表示 -->
+      <div id="debug-panel" class="debug-panel hidden">
+        <div class="debug-title">DEBUG ― 全衣装確認</div>
+        <div class="debug-current">現在の衣装: <span id="debug-stage-name"></span></div>
+        <div id="debug-stage-buttons" class="debug-buttons"></div>
+        <div class="debug-buttons">
+          <button id="debug-prev" class="btn debug-nav">◀ 1枚脱ぐ</button>
+          <button id="debug-next" class="btn debug-nav">1枚着る ▶</button>
+        </div>
+        <p class="debug-note">対局の進行に関係なく切り替えられます。通常ビルドでは表示されません。</p>
+      </div>
     </div>
 
   </div>
@@ -190,11 +257,12 @@
   <div class="overlay-box help-box">
     <h2>遊び方</h2>
     <ul>
+      <li>本作は成人向けです。登場人物は全員成人で、綾音は26歳のプロ雀士です。</li>
       <li>二人打ちのツモ切り麻雀です（ポン・チーなどの鳴きはありません）。</li>
       <li>自分の番にツモった後、いらない牌をクリックして捨てます。</li>
       <li>手牌が「4面子＋1雀頭」「七対子」「国士無双」の形になれば和了（役は不要のアーケード風ルール）。</li>
-      <li>ツモ和了・ロン和了どちらも可能。和了すると相手が衣装を1枚失います。</li>
-      <li>負けるとあなたが1枚失います。どちらかが全部失ったら決着。</li>
+      <li>ツモ和了・ロン和了どちらも可能。和了すると相手が衣装を1枚失います（全6段階）。</li>
+      <li>負けるとあなたが1枚失います。どちらかが全部失ったら決着（綾音はバスタオル姿まで）。</li>
       <li>山が尽きたら流局（ノーカウント）で次の局へ。</li>
       <li><b>イカサマアイテム</b>は自分の捨て牌待ちの間に使えます。ただし使用時に一定確率で<b>発覚</b>し、罰としてあなたが1枚脱ぐことに…！</li>
     </ul>

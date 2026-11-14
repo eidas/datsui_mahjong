@@ -2,7 +2,31 @@
  * app.js — ゲーム進行・UI層
  * ============================================================ */
 
-const MAX_STAGE = 5;
+const MAX_STAGE = 6;
+
+/* ---------- ビルド時デバッグオプション ----------
+ * BUILD_DEBUG はビルド（デプロイ）時に決まる定数。通常ビルドでは false。
+ * GitHub Actions を手動実行する際に workflow_dispatch の入力 debug=true を
+ * 選ぶと、デプロイワークフローがこの行を true に書き換えてから配信する。
+ * ローカル確認では、この値を手で true にするか、URLに ?debug=1 を付けても
+ * デバッグモードになる（本番配信には影響しない付け方）。
+ * デバッグモードでは衣装確認パネルが表示され、対局の進行に関係なく
+ * 綾音の衣装を全段階（6〜0）に切り替えて確認できる。
+ */
+const BUILD_DEBUG = false;
+const DEBUG = BUILD_DEBUG ||
+  new URLSearchParams(location.search).get('debug') === '1';
+
+// 綾音の衣装名（段階→表示名）: デバッグパネルと台詞確認用
+const COSTUME_NAMES = {
+  6: 'ドレス＋ボレロ',
+  5: 'ドレス（ボレロなし）',
+  4: 'キャミ＋ミニスカート',
+  3: 'キャミ＋ショーツ＋ガーター',
+  2: 'レースブラ＋ショーツ＋ストッキング',
+  1: 'レースブラ＋ショーツ',
+  0: 'バスタオル',
+};
 
 const ITEMS = {
   peek:     { name: '透視メガネ', uses: 2, risk: 0.10 },
@@ -11,24 +35,34 @@ const ITEMS = {
   swap:     { name: '燕返し',     uses: 1, risk: 0.30 },
 };
 
-const PLAYER_CLOTHES = ['上着', 'シャツ', 'ズボン', '靴下', '最後の砦'];
+// PLAYER_CLOTHES は endRound で PLAYER_CLOTHES[S.playerStage]（減算後）を
+// 「失った衣装」として引くため、脱ぐ順の逆順に並べる:
+// index 5=ジャケット(最初に失う) … index 0=最後の砦(最後に失う)
+const PLAYER_CLOTHES = ['最後の砦', '靴下', 'ベルト', 'パンツ', 'シャツ', 'ジャケット'];
 
 const LINES = {
-  start: 'ふふっ、麻雀で私に挑むなんていい度胸ね。泣いても知らないわよ？',
-  roundStart: ['さあ、次の局よ。', '今度こそ本気を見せてあげる。', '配牌…まずまずね。', 'あなたの顔、余裕なさそうよ？'],
-  cpuWin: ['ロン！ 私の勝ちね。さあ、一枚どうぞ？', 'ツモ！ ふふっ、弱いのね。', '甘い、甘いわ♪ はい、一枚脱いで？'],
+  start: 'ふふっ、夜桜へようこそ。綾音、26歳、プロ雀士よ。麻雀で私を脱がせるなんて…できるかしら？ 泣いても知らないわよ♥',
+  roundStart: ['さあ、次の局よ。ドレスの乱れは…気にしないで？', '今度こそ本気を見せてあげる。…視線、熱いわね。', '配牌…まずまずね。あなたの顔、余裕なさそうよ？', 'ふふ、まだまだ序の口よ。脱がされるのは…あなたか、私か。'],
+  cpuWin: ['ロン！ 私の勝ちね。さあ、大人しく一枚どうぞ？', 'ツモ！ ふふっ、弱いのね。約束通り、脱いでちょうだい♥', '甘い、甘いわ♪ はい、一枚脱いで？ 見せてちょうだい。'],
   cpuStrip: {
-    4: 'うそっ…！？ ま、まあ上着くらい、暑かったところだし…！',
-    3: 'くっ……スカートまで…！ ねえ、あなた何か仕込んでない？',
-    2: 'ちょっと！ 絶対イカサマしてるでしょ！？ …証拠はないけど…！',
-    1: 'うぅ……次で本気出すんだから……！ 見ないでよね！',
-    0: 'きゃあっ！ も、もう降参よぉ……！',
+    6: 'まだ何も脱いでないわ。…焦らすのも、大人の駆け引きよ♥',
+    5: 'うそっ…！？ ボ、ボレロくらい…！ 別に、ドレス姿を見せたかったわけじゃ…！',
+    4: 'くっ…ドレスまで脱がされるなんて…！ キャミソール姿、あまり見ないで…！',
+    3: 'や、やだ…スカートまで…！ ガーター、見えてるでしょ…ねえ、何か仕込んでない？',
+    2: 'ちょっと！ レースの…ここまで来たら絶対イカサマでしょ！？ …証拠はないけど、顔が熱い…！',
+    1: 'うぅ…ストッキングまで…。次で本気出すんだから…！ ジロジロ見ないでよね…♥',
+    0: 'きゃあっ！ も、もう降参よぉ…！ タオルで精一杯なんだから、これ以上は…ダメ…！',
   },
-  draw: '流局ね。仕切り直しよ。',
-  busted: '見ーちゃった！ イカサマの現行犯！ 罰として一枚脱ぎなさい！',
-  playerStrip: 'あら、いい眺め♪ その調子でどんどん負けてちょうだい？',
-  matchWin: '完敗よ……あなたの勝ち。……あんまりジロジロ見ないでよね、ばか。',
-  matchLose: 'ふふっ、私の完全勝利ね♪ 身ぐるみ置いて出直してらっしゃい！',
+  cpuTenpai: ['ふふ…テンパイよ。あなたの捨て牌、待ってるわ♥', 'あと一枚…。ドキドキしてきた？ 私もよ。', 'テンパイ。次は…あなたの番に脱いでもらうわね。'],
+  playerTenpai: ['あ、あんたテンパイ…！？ まさか、ここで…！', 'テンパイしたのね…。私のドレス、危ないじゃない…！', 'うっ…その顔、テンパイね。やだ、ちょっとドキッとした…'],
+  ronDeclare: ['ロン♥ その牌、待ってたの。さあ、脱いで？', 'ロン！ ふふ、逃げられないわよ♥'],
+  playerRon: 'ロ、ロン…！？ うぅ、そんなに急いで脱がせたいの…？',
+  draw: '流局ね。仕切り直しよ。…ほっ、助かったような、残念なような。',
+  busted: '見ーちゃった♥ イカサマの現行犯！ 目の前でコソコソするなんて大胆ね…罰として、一枚脱ぎなさい！',
+  bustedStrip: 'あらあら、罰ゲームで脱ぐ姿も悪くないわね♥',
+  playerStrip: ['あら、いい眺め♪ その調子でどんどん負けてちょうだい？', 'ふふ…脱ぐ姿、嫌いじゃないわよ♥', 'あらあら、顔赤いのはどっちかしら？ そのまま全部、私にちょうだい。'],
+  matchWin: '完敗よ……あなたの勝ち。タオル一枚で、もう隠せないわ…。……あんまりジロジロ見ないでよね、ばか。でも…負けを認める。約束は約束よ♥',
+  matchLose: 'ふふっ、私の完全勝利ね♪ 身ぐるみ置いて出直してらっしゃい！ …あら、そんなに悔しそうな顔。もう一局、脱がせに来る？♥',
 };
 
 const S = {
@@ -178,16 +212,60 @@ function renderCharacter() {
   const st = S.cpuStage;
   const show = (id, visible) =>
     document.getElementById(id).classList.toggle('hidden-layer', !visible);
-  show('layer-jacket', st >= 5);
-  show('layer-skirt', st >= 4);
-  show('layer-blouse', st >= 3);
-  show('layer-socks', st >= 2);
-  show('layer-under', st >= 1);
+  // 衣装6段階: 6=ドレス+ボレロ / 5=ドレス / 4=キャミ+ミニスカート /
+  // 3=キャミ+ランジェリーショーツ / 2=ブラ+ショーツ+ストッキング /
+  // 1=ブラ+ショーツ / 0=バスタオル
+  show('layer-bolero', st >= 6);
+  show('layer-dress', st >= 5);
+  show('layer-camisole', st === 3 || st === 4);
+  show('layer-skirt', st === 4);
+  show('layer-bra', st === 1 || st === 2);
+  show('layer-shorts', st >= 1 && st <= 3);
+  show('layer-stockings', st >= 2);
+  show('layer-heels', st >= 2);
   show('layer-towel', st === 0);
-  show('face-normal', st >= 3);
-  show('face-flustered', st === 1 || st === 2);
+  show('face-normal', st >= 5);
+  show('face-flustered', st >= 1 && st <= 4);
   show('face-defeat', st === 0);
-  $('blush').setAttribute('opacity', String((MAX_STAGE - st) * 0.18));
+  // 段階が下がるほど頬の赤みを濃くする（最大1.0）
+  $('blush').setAttribute('opacity', String(Math.min(1, (MAX_STAGE - st) * 0.17)));
+  updateDebugPanel();
+}
+
+/* ---------- 脱衣演出 ---------- */
+
+function spawnHearts() {
+  const area = document.querySelector('.char-area');
+  if (!area) return;
+  for (let i = 0; i < 7; i++) {
+    const h = document.createElement('span');
+    h.className = 'heart-float';
+    h.textContent = '♥';
+    h.style.left = (28 + Math.random() * 55) + '%';
+    h.style.top = (18 + Math.random() * 30) + '%';
+    h.style.fontSize = (16 + Math.random() * 16) + 'px';
+    h.style.animationDelay = (Math.random() * 0.35) + 's';
+    area.appendChild(h);
+    setTimeout(() => h.remove(), 2100);
+  }
+}
+
+function triggerStripEffects() {
+  const frame = document.querySelector('.char-frame');
+  if (frame) {
+    frame.classList.remove('strip-shake');
+    void frame.offsetWidth; // アニメーション再開始
+    frame.classList.add('strip-shake');
+    setTimeout(() => frame.classList.remove('strip-shake'), 900);
+  }
+  document.body.classList.add('pink-flash');
+  setTimeout(() => document.body.classList.remove('pink-flash'), 700);
+  spawnHearts();
+  const sp = $('speech');
+  if (sp) {
+    sp.classList.add('emphatic');
+    setTimeout(() => sp.classList.remove('emphatic'), 1300);
+  }
 }
 
 /* ---------- ゲーム進行 ---------- */
@@ -238,6 +316,7 @@ function startPlayerTurn() {
   S.drawnTile = tile;
   S.phase = 'player-discard';
   render();
+  if (shanten(tileCounts(S.playerHand)) === 0 && Math.random() < 0.22) say(pick(LINES.playerTenpai));
 }
 
 function discardPlayerTile(tile, fromDrawn) {
@@ -291,10 +370,12 @@ function cpuTurn() {
   S.cpuHand = hand14;
   S.cpuDiscards.push(d);
   log(`綾音の捨て牌：${tileLabel(d)}`);
+  if (shanten(tileCounts(S.cpuHand)) === 0 && Math.random() < 0.35) say(pick(LINES.cpuTenpai));
 
   // 自分のロンチェック
   if (isWinningHand(tileCounts([...S.playerHand, d]))) {
     S.phase = 'ron-prompt';
+    say(LINES.playerRon);
     render();
     showOverlay({
       title: 'ロンできます！',
@@ -340,7 +421,7 @@ function endRound(result, ronTile) {
     handTiles = [...S.cpuHand].sort((a, b) => a - b);
     if (result === 'cpu-ron') handTiles = [...S.cpuHand, ronTile].sort((a, b) => a - b);
     quote = pick(LINES.cpuWin);
-    if (S.playerStage > 0) quote += ' ' + LINES.playerStrip;
+    if (S.playerStage > 0) quote += ' ' + pick(LINES.playerStrip);
   } else {
     title = '流局';
     body = '山が尽きました。ノーカウントで次の局へ。';
@@ -349,6 +430,7 @@ function endRound(result, ronTile) {
 
   say(quote);
   render();
+  if (result !== 'draw') triggerStripEffects();
 
   // 決着判定
   if (S.cpuStage <= 0 || S.playerStage <= 0) {
@@ -419,7 +501,8 @@ function useItem(key) {
 
 function busted(itemName) {
   S.playerStage--;
-  say(LINES.busted);
+  say(LINES.busted + ' ' + LINES.bustedStrip);
+  triggerStripEffects();
   log(`「${itemName}」の使用がバレた！ 罰として衣装を一枚失った……`);
   document.body.classList.add('busted-flash');
   setTimeout(() => document.body.classList.remove('busted-flash'), 1600);
@@ -484,9 +567,50 @@ function startGame() {
   newMatch();
 }
 
+/* ---------- デバッグ: 全衣装確認 ---------- */
+
+function updateDebugPanel() {
+  if (!DEBUG) return;
+  const label = $('debug-stage-name');
+  if (label) label.textContent = `${S.cpuStage}: ${COSTUME_NAMES[S.cpuStage]}`;
+  document.querySelectorAll('.debug-stage-btn').forEach(b => {
+    b.classList.toggle('active', Number(b.dataset.stage) === S.cpuStage);
+  });
+}
+
+// 対局の進行に関係なく、綾音の衣装段階だけを切り替えて確認する
+function setCpuStageDebug(stage) {
+  if (!DEBUG) return;
+  S.cpuStage = Math.max(0, Math.min(MAX_STAGE, stage));
+  render();
+  if (LINES.cpuStrip[S.cpuStage]) say(LINES.cpuStrip[S.cpuStage]);
+  log(`[DEBUG] 綾音の衣装を段階${S.cpuStage}（${COSTUME_NAMES[S.cpuStage]}）に切り替え`);
+}
+
+function initDebugPanel() {
+  if (!DEBUG) return;
+  const panel = $('debug-panel');
+  if (!panel) return;
+  panel.classList.remove('hidden');
+  document.body.classList.add('debug-mode');
+  const box = $('debug-stage-buttons');
+  for (let st = MAX_STAGE; st >= 0; st--) {
+    const btn = document.createElement('button');
+    btn.className = 'btn debug-stage-btn';
+    btn.dataset.stage = String(st);
+    btn.textContent = `${st} ${COSTUME_NAMES[st]}`;
+    btn.addEventListener('click', () => setCpuStageDebug(st));
+    box.appendChild(btn);
+  }
+  $('debug-prev').addEventListener('click', () => setCpuStageDebug(S.cpuStage - 1));
+  $('debug-next').addEventListener('click', () => setCpuStageDebug(S.cpuStage + 1));
+  updateDebugPanel();
+}
+
 /* ---------- イベント登録 ---------- */
 
 injectTileDefs();
+initDebugPanel();
 
 $('btn-start').addEventListener('click', startGame);
 $('btn-help').addEventListener('click', () => $('help-overlay').classList.remove('hidden'));
