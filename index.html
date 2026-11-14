@@ -16,12 +16,17 @@
     <h2>〜イカサマ無双〜</h2>
     <div class="title-char-mini" aria-hidden="true">
       <svg viewBox="0 0 240 120" xmlns="http://www.w3.org/2000/svg" class="title-mini-svg">
-        <ellipse cx="120" cy="58" rx="34" ry="36" fill="#f9dfc8"/>
-        <path d="M86 60 Q84 24 120 22 Q156 24 154 60 Q150 44 138 46 Q142 52 136 54 Q130 40 120 42 Q106 42 102 54 Q96 52 100 46 Q90 44 86 60 Z" fill="#5a3d68"/>
-        <circle cx="106" cy="64" r="3" fill="#3a2a45"/><circle cx="134" cy="64" r="3" fill="#3a2a45"/>
-        <ellipse cx="98" cy="76" rx="8" ry="5" fill="#f5a0a0" opacity=".7"/><ellipse cx="142" cy="76" rx="8" ry="5" fill="#f5a0a0" opacity=".7"/>
-        <path d="M92 96 Q120 88 148 96 L150 120 L90 120 Z" fill="#a31621"/>
-        <path d="M120 96 L120 108" stroke="#7a0f18" stroke-width="2"/>
+        <ellipse cx="120" cy="60" rx="36" ry="38" fill="#ffe9d9"/>
+        <path d="M84 62 Q78 20 120 16 Q162 20 156 62 Q152 44 141 42 Q146 53 137 55 Q135 41 126 40 Q130 50 121 52 Q114 40 106 44 Q99 53 92 51 Q95 42 88 47 Q84 52 84 62 Z" fill="#54386e"/>
+        <path d="M94 28 Q120 19 146 28" stroke="#c4a6e8" stroke-width="3" fill="none" opacity=".55" stroke-linecap="round"/>
+        <ellipse cx="105" cy="66" rx="4.6" ry="7" fill="#5b2f8a"/><ellipse cx="135" cy="66" rx="4.6" ry="7" fill="#5b2f8a"/>
+        <circle cx="103.5" cy="62.5" r="1.8" fill="#fff"/><circle cx="133.5" cy="62.5" r="1.8" fill="#fff"/>
+        <circle cx="106.5" cy="70" r="1" fill="#fff"/><circle cx="136.5" cy="70" r="1" fill="#fff"/>
+        <path d="M97 58 Q105 53 113 58 M127 58 Q135 53 143 58" stroke="#2e1a38" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        <ellipse cx="94" cy="78" rx="8" ry="4.6" fill="#ff9ebb" opacity=".75"/><ellipse cx="146" cy="78" rx="8" ry="4.6" fill="#ff9ebb" opacity=".75"/>
+        <path d="M115 88 Q120 92 125 88" stroke="#bd5370" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        <path d="M92 100 Q120 92 148 100 L150 120 L90 120 Z" fill="#a31621"/>
+        <path d="M120 100 L120 110" stroke="#7a0f18" stroke-width="2"/>
         <text x="28" y="40" font-size="22" fill="#ff7aa8">♥</text>
         <text x="196" y="46" font-size="18" fill="#ff7aa8">♥</text>
       </svg>
@@ -29,10 +34,10 @@
     <p class="title-desc">
       夜の雀荘「夜桜」の看板娘にしてプロ雀士――<b>綾音（26歳）</b>に二人打ち麻雀で挑め！<br>
       勝てば綾音が一枚脱ぎ、負ければこちらが一枚失う。<br>
-      赤いカクテルドレスからランジェリー、そしてバスタオルまで――全6段階。<br>
+      赤いカクテルドレスからランジェリー、そして最後はトップレスまで――全6段階。<br>
       手元には4種のイカサマアイテム。ただし――バレたら罰ゲームだ。
     </p>
-    <p class="age-warning">⚠ 18歳未満はプレイ不可 ／ 登場人物は全員成人です（綾音は26歳）<br>本作は成人向けのお色気表現を含みます。露骨な裸の描写はありません（最終段階はバスタオル姿まで）。</p>
+    <p class="age-warning">⚠ 18歳未満はプレイ不可 ／ 登場人物は全員成人です（綾音は26歳）<br>本作は成人向けのお色気表現を含み、最終段階ではトップレスで乳首が見える表現があります（性器・性行為の描写はありません）。</p>
     <p class="title-note">※綾音は26歳の成人女性です。学園・制服を題材にした作品ではありません。</p>
     <button id="btn-start" class="btn btn-big">私は18歳以上です ― 対局開始♥</button>
     <button id="btn-help" class="btn">遊び方</button>
@@ -87,143 +92,226 @@
       <div class="char-name">綾音（26）・プロ雀士 <span id="cpu-stage-icons"></span></div>
       <div class="char-frame">
         <svg id="char-svg" viewBox="0 0 240 400" xmlns="http://www.w3.org/2000/svg">
-          <!-- 後ろ髪：大人のロングヘア -->
-          <path id="hair-back" d="M78 60 Q64 110 70 180 Q72 230 62 262 Q90 252 92 210 L92 120 L148 120 L148 210 Q150 252 178 262 Q168 230 170 180 Q176 110 162 60 Z" fill="#4a3055"/>
+          <defs>
+            <radialGradient id="irisGrad" cx="50%" cy="30%" r="75%">
+              <stop offset="0%" stop-color="#eecfff"/><stop offset="35%" stop-color="#b07fe6"/>
+              <stop offset="70%" stop-color="#7a45b8"/><stop offset="100%" stop-color="#3c1e66"/>
+            </radialGradient>
+            <linearGradient id="hairGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#7d5a99"/><stop offset="45%" stop-color="#54386e"/><stop offset="100%" stop-color="#39264c"/>
+            </linearGradient>
+            <linearGradient id="dressGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#c22633"/><stop offset="100%" stop-color="#8e1220"/>
+            </linearGradient>
+            <linearGradient id="camiGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f7d3e0"/><stop offset="100%" stop-color="#eda9c2"/>
+            </linearGradient>
+            <radialGradient id="blushGrad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ff9ebb" stop-opacity=".9"/><stop offset="100%" stop-color="#ff9ebb" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <!-- 後ろ髪：艶のあるロングウェーブ -->
+          <g id="hair-back">
+            <path d="M120 4 Q152 4 164 34 Q176 60 168 92 Q180 150 172 210 Q182 258 166 286 Q158 264 156 240 Q150 262 142 276 Q138 242 140 200 L140 108 L100 108 L100 200 Q102 242 98 276 Q90 262 84 240 Q82 264 74 286 Q58 258 68 210 Q60 150 72 92 Q64 60 76 34 Q88 4 120 4 Z" fill="url(#hairGrad)"/>
+            <path d="M76 40 Q66 90 72 150 Q76 200 70 250" stroke="#9d7cc0" stroke-width="3" fill="none" opacity=".5" stroke-linecap="round"/>
+            <path d="M164 40 Q174 90 168 150 Q164 200 170 250" stroke="#9d7cc0" stroke-width="3" fill="none" opacity=".5" stroke-linecap="round"/>
+            <path d="M88 22 Q120 8 152 22" stroke="#c4a6e8" stroke-width="3" fill="none" opacity=".45" stroke-linecap="round"/>
+            <path d="M82 120 Q76 170 82 220 M158 120 Q164 170 158 220" stroke="#2e1f42" stroke-width="2.5" fill="none" opacity=".5"/>
+          </g>
           <!-- 素肌（腕・脚・胴・首・頭） -->
           <g id="skin">
-            <path d="M98 235 L96 350 Q96 360 104 360 L112 360 Q118 360 117 350 L116 235 Z" fill="#f6d7bd"/>
-            <path d="M124 235 L123 350 Q122 360 128 360 L136 360 Q144 360 144 350 L142 235 Z" fill="#f6d7bd"/>
-            <ellipse cx="105" cy="362" rx="12" ry="6" fill="#f6d7bd"/>
-            <ellipse cx="135" cy="362" rx="12" ry="6" fill="#f6d7bd"/>
-            <path d="M88 122 Q74 150 76 195 Q77 208 84 207 Q90 206 89 194 Q88 158 98 132 Z" fill="#f6d7bd"/>
-            <path d="M152 122 Q166 150 164 195 Q163 208 156 207 Q150 206 151 194 Q152 158 142 132 Z" fill="#f6d7bd"/>
-            <!-- 胴：自然な胸の曲線の陰影（露骨にしない） -->
-            <path d="M92 112 Q120 104 148 112 L146 160 Q142 180 146 200 Q150 225 142 240 L98 240 Q90 225 94 200 Q98 180 94 160 Z" fill="#f6d7bd"/>
-            <path id="skin-chest-shade" d="M100 152 Q110 164 120 160 Q130 164 140 152 Q132 172 120 170 Q108 172 100 152 Z" fill="#eec39f" opacity=".55"/>
-            <path d="M120 132 L120 148" stroke="#e8b98f" stroke-width="1.6" opacity=".6" stroke-linecap="round"/>
-            <rect x="112" y="92" width="16" height="24" rx="6" fill="#f6d7bd"/>
-            <ellipse cx="120" cy="62" rx="34" ry="36" fill="#f9dfc8"/>
+            <!-- 脚 -->
+            <path d="M97 244 L95 348 Q95 359 103 359 L112 359 Q118 359 117 348 L116 244 Z" fill="#ffdfc6"/>
+            <path d="M123 244 L122 348 Q121 359 128 359 L137 359 Q145 359 144 348 L143 244 Z" fill="#ffdfc6"/>
+            <ellipse cx="104" cy="361" rx="11" ry="5.5" fill="#ffdfc6"/>
+            <ellipse cx="136" cy="361" rx="11" ry="5.5" fill="#ffdfc6"/>
+            <!-- 腕 -->
+            <path d="M92 122 Q76 136 73 178 Q70 205 78 208 Q86 209 88 194 Q90 162 98 134 Z" fill="#ffdfc6"/>
+            <path d="M148 122 Q164 136 167 178 Q170 205 162 208 Q154 209 152 194 Q150 162 142 134 Z" fill="#ffdfc6"/>
+            <ellipse cx="80" cy="207" rx="6" ry="8" fill="#ffdfc6"/>
+            <ellipse cx="160" cy="207" rx="6" ry="8" fill="#ffdfc6"/>
+            <!-- 胴：ウエストを絞ったライン -->
+            <path d="M90 120 Q120 110 150 120 Q154 150 148 172 Q142 190 146 208 Q152 230 150 248 L90 248 Q88 230 94 208 Q98 190 92 172 Q86 150 90 120 Z" fill="#ffdfc6"/>
+            <!-- 胸：ふんわりした曲線と陰影（呼吸アニメ対象） -->
+            <g id="skin-chest-shade">
+              <path d="M95 146 Q93 168 105 176 Q118 181 120 166 Q121 150 110 143 Q99 139 95 146 Z" fill="#ffd9bf"/>
+              <path d="M145 146 Q147 168 135 176 Q122 181 120 166 Q119 150 130 143 Q141 139 145 146 Z" fill="#ffd9bf"/>
+              <path d="M99 173 Q109 179 118 173 M122 173 Q131 179 141 173" stroke="#eab287" stroke-width="1.6" fill="none" opacity=".8"/>
+              <path d="M120 137 Q118 149 120 159" stroke="#e0a173" stroke-width="1.6" fill="none" opacity=".65"/>
+            </g>
+            <!-- 首・耳・頭 -->
+            <rect x="111" y="94" width="18" height="26" rx="7" fill="#ffdfc6"/>
+            <ellipse cx="120" cy="104" rx="9" ry="4" fill="#f2c9a4" opacity=".7"/>
+            <ellipse cx="85" cy="66" rx="5" ry="8" fill="#ffe9d9"/>
+            <ellipse cx="155" cy="66" rx="5" ry="8" fill="#ffe9d9"/>
+            <path d="M120 16 C143 16 155 35 154 60 C153 84 143 102 120 108 C97 102 87 84 86 60 C85 35 97 16 120 16 Z" fill="#ffe9d9"/>
             <!-- 大人のアクセサリー：イヤリングとネックレス -->
-            <circle cx="86" cy="84" r="3.5" fill="#f5c542"/><circle cx="154" cy="84" r="3.5" fill="#f5c542"/>
-            <path d="M106 102 Q120 112 134 102" stroke="#f5c542" stroke-width="2" fill="none"/>
-            <circle cx="120" cy="110" r="2.5" fill="#e33d5a"/>
+            <circle cx="85" cy="78" r="3" fill="#f5c542"/><ellipse cx="85" cy="85" rx="2" ry="3" fill="#e33d5a"/>
+            <circle cx="155" cy="78" r="3" fill="#f5c542"/><ellipse cx="155" cy="85" rx="2" ry="3" fill="#e33d5a"/>
+            <path d="M105 106 Q120 117 135 106" stroke="#f5c542" stroke-width="2" fill="none"/>
+            <circle cx="120" cy="114" r="2.6" fill="#e33d5a"/>
+          </g>
+
+          <!-- 乳首: stage=0（トップレス）の時だけ表示。肌の直後・衣装より前 -->
+          <g id="layer-nipples">
+            <ellipse cx="107" cy="163" rx="6" ry="5" fill="#e58aa0" opacity=".92"/>
+            <circle cx="107" cy="162" r="2.4" fill="#c65b76"/>
+            <circle cx="106" cy="161" r=".8" fill="#fff" opacity=".7"/>
+            <ellipse cx="133" cy="163" rx="6" ry="5" fill="#e58aa0" opacity=".92"/>
+            <circle cx="133" cy="162" r="2.4" fill="#c65b76"/>
+            <circle cx="132" cy="161" r=".8" fill="#fff" opacity=".7"/>
           </g>
 
           <!-- ガーターストッキング: stage>=2 -->
           <g id="layer-stockings">
-            <path d="M97 262 L96 350 Q96 360 104 360 L112 360 Q118 360 117 350 L117 262 Z" fill="#2b2130" opacity=".88"/>
-            <path d="M124 262 L123 350 Q122 360 128 360 L136 360 Q144 360 144 350 L142 262 Z" fill="#2b2130" opacity=".88"/>
-            <rect x="96" y="258" width="21" height="7" rx="3" fill="#141018"/>
-            <rect x="123" y="258" width="21" height="7" rx="3" fill="#141018"/>
-            <!-- ガーターベルトのストラップ -->
-            <path d="M104 232 L104 260 M136 232 L136 260" stroke="#141018" stroke-width="4"/>
-            <circle cx="104" cy="246" r="3" fill="#c9a227"/><circle cx="136" cy="246" r="3" fill="#c9a227"/>
+            <path d="M97 266 L95 348 Q95 359 103 359 L112 359 Q118 359 117 348 L117 266 Z" fill="#2b2130" opacity=".88"/>
+            <path d="M123 266 L122 348 Q121 359 128 359 L137 359 Q145 359 144 348 L143 266 Z" fill="#2b2130" opacity=".88"/>
+            <rect x="95" y="261" width="22" height="7" rx="3" fill="#141018"/>
+            <rect x="122" y="261" width="22" height="7" rx="3" fill="#141018"/>
+            <path d="M105 238 L105 263 M135 238 L135 263" stroke="#141018" stroke-width="4"/>
+            <circle cx="105" cy="250" r="3" fill="#c9a227"/><circle cx="135" cy="250" r="3" fill="#c9a227"/>
           </g>
 
           <!-- ハイヒール: stage>=2 -->
           <g id="layer-heels">
-            <path d="M92 358 L118 358 L118 366 L100 366 L96 374 L92 374 Z" fill="#7a0f18"/>
-            <path d="M122 358 L148 358 L144 374 L140 374 L136 366 L122 366 Z" fill="#7a0f18"/>
+            <path d="M91 356 L118 356 L118 365 L100 365 L95 374 L91 374 Z" fill="#7a0f18"/>
+            <path d="M122 356 L149 356 L145 374 L141 374 L136 365 L122 365 Z" fill="#7a0f18"/>
           </g>
 
-          <!-- ランジェリーショーツ: stage 1..3 -->
+          <!-- ランジェリーショーツ: stage 0..3 -->
           <g id="layer-shorts">
-            <path d="M96 206 L144 206 L143 248 Q132 254 124 244 L120 232 L116 244 Q108 254 97 248 Z" fill="#2e1a2e"/>
-            <path d="M96 206 Q108 214 120 206 Q132 214 144 206 L144 216 Q132 222 120 216 Q108 222 96 216 Z" fill="#4a2545"/>
-            <path d="M100 248 Q106 242 112 248 Q118 242 124 248 Q130 242 136 248" stroke="#e88ab0" stroke-width="2" fill="none"/>
-            <circle cx="120" cy="212" r="3" fill="#e33d5a"/>
+            <path d="M94 204 L146 204 L145 250 Q133 256 125 246 L120 234 L115 246 Q107 256 95 250 Z" fill="#33182f"/>
+            <path d="M94 204 Q107 212 120 204 Q133 212 146 204 L146 215 Q133 221 120 215 Q107 221 94 215 Z" fill="#4f2749"/>
+            <path d="M99 249 Q105 243 111 249 Q117 243 123 249 Q129 243 135 249 Q140 244 144 249" stroke="#f19ec2" stroke-width="2" fill="none"/>
+            <circle cx="120" cy="211" r="3" fill="#e33d5a"/>
           </g>
 
-          <!-- レースのブラ: stage 1..2 （谷間・レース模様を強調、露骨な描写なし） -->
+          <!-- レースのブラ: stage 1..2 （新しい胸の曲線に合わせたカップ） -->
           <g id="layer-bra">
-            <path d="M98 124 L108 132 M142 124 L132 132" stroke="#2e1a2e" stroke-width="4" stroke-linecap="round"/>
-            <path d="M94 132 Q98 162 120 166 L120 132 Q106 124 94 132 Z" fill="#3a1f3a"/>
-            <path d="M146 132 Q142 162 120 166 L120 132 Q134 124 146 132 Z" fill="#3a1f3a"/>
-            <path d="M94 132 Q106 124 120 132 Q134 124 146 132 Q142 142 134 138 Q126 146 120 140 Q114 146 106 138 Q98 142 94 132 Z" fill="#e88ab0" opacity=".85"/>
-            <path d="M120 138 L120 158" stroke="#d9a0b8" stroke-width="1.6"/>
-            <path d="M102 144 Q108 150 114 146 M138 144 Q132 150 126 146" stroke="#e88ab0" stroke-width="1.4" fill="none"/>
-            <circle cx="120" cy="142" r="3.2" fill="#e33d5a"/>
+            <path d="M99 120 L106 139 M141 120 L134 139" stroke="#3d1e3d" stroke-width="4" stroke-linecap="round"/>
+            <path d="M93 144 Q106 136 120 148 L120 178 Q103 182 95 168 Q90 155 93 144 Z" fill="#3d1e3d"/>
+            <path d="M147 144 Q134 136 120 148 L120 178 Q137 182 145 168 Q150 155 147 144 Z" fill="#3d1e3d"/>
+            <path d="M93 146 Q99 139 106 146 Q112 139 120 148 M120 148 Q128 139 134 146 Q141 139 147 146" stroke="#f19ec2" stroke-width="2.4" fill="none"/>
+            <path d="M101 158 Q107 163 113 159 M139 158 Q133 163 127 159" stroke="#f19ec2" stroke-width="1.4" fill="none" opacity=".85"/>
+            <path d="M95 172 Q120 182 145 172" stroke="#2a142a" stroke-width="3" fill="none"/>
+            <circle cx="120" cy="153" r="3.2" fill="#e33d5a"/>
+            <path d="M120 153 L114 147 M120 153 L126 147" stroke="#e33d5a" stroke-width="2"/>
           </g>
 
           <!-- サテンのキャミソール: stage 3..4 -->
           <g id="layer-camisole">
-            <path d="M100 120 L108 130 M140 120 L132 130" stroke="#e8b4c8" stroke-width="3.5" stroke-linecap="round"/>
-            <path d="M95 128 Q106 118 120 134 Q134 118 145 128 L147 168 Q143 188 146 208 L94 208 Q97 188 93 168 Z" fill="#e8b4c8"/>
-            <path d="M95 128 Q106 118 120 134 Q134 118 145 128 Q140 140 132 136 Q124 144 120 140 Q116 144 108 136 Q100 140 95 128 Z" fill="#fdf0f4"/>
-            <path d="M120 134 L120 152" stroke="#c97a9a" stroke-width="1.8"/>
-            <path d="M98 156 Q110 168 120 162 Q130 168 142 156 Q134 176 120 174 Q106 176 98 156 Z" fill="#d99ab2" opacity=".55"/>
-            <path d="M94 202 Q107 210 120 202 Q133 210 146 202" stroke="#fdf0f4" stroke-width="3" fill="none"/>
+            <path d="M100 117 L107 127 M140 117 L133 127" stroke="#f2b9cf" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M94 126 Q106 116 120 136 Q134 116 146 126 L148 170 Q144 190 147 210 L93 210 Q96 190 92 170 Z" fill="url(#camiGrad)"/>
+            <path d="M94 126 Q106 116 120 136 Q134 116 146 126 Q142 136 134 131 Q126 140 120 134 Q114 140 106 131 Q98 136 94 126 Z" fill="#fff5f8"/>
+            <path d="M120 136 L120 154" stroke="#cf7f9f" stroke-width="1.8"/>
+            <path d="M99 156 Q110 168 120 161 Q130 168 141 156 Q133 176 120 173 Q107 176 99 156 Z" fill="#dd8fab" opacity=".5"/>
+            <path d="M93 203 Q106 211 120 203 Q134 211 147 203" stroke="#fff5f8" stroke-width="3" fill="none"/>
           </g>
 
           <!-- ミニスカート（キャミ用）: stage==4 -->
           <g id="layer-skirt">
-            <path d="M93 198 L147 198 L158 250 Q120 262 82 250 Z" fill="#241a2e"/>
-            <path d="M138 200 L150 248" stroke="#120c18" stroke-width="3"/>
-            <path d="M93 204 L147 204" stroke="#e33d5a" stroke-width="3"/>
-            <path d="M100 202 L96 248 M120 204 L120 254 M140 202 L144 248" stroke="#3a2a4a" stroke-width="2" fill="none"/>
+            <path d="M92 199 L148 199 L160 254 Q120 266 80 254 Z" fill="#241a2e"/>
+            <path d="M100 201 L95 250 M120 203 L120 256 M140 201 L145 250" stroke="#3a2a4a" stroke-width="2" fill="none"/>
+            <path d="M92 205 L148 205" stroke="#e33d5a" stroke-width="3"/>
           </g>
 
           <!-- 赤いカクテルドレス: stage>=5 （深いVカット・谷間・スリット） -->
           <g id="layer-dress">
-            <path d="M92 116 Q104 108 120 138 Q136 108 148 116 L150 168 Q146 196 152 238 Q120 250 88 238 Q94 196 90 168 Z" fill="#a31621"/>
-            <path d="M92 116 Q104 108 120 138 L120 168 Q106 166 96 150 Q90 132 92 116 Z" fill="#c1222e"/>
-            <path d="M148 116 Q136 108 120 138 L120 168 Q134 166 144 150 Q150 132 148 116 Z" fill="#8e121d"/>
-            <path d="M120 138 L120 158" stroke="#5f0a12" stroke-width="2"/>
-            <path d="M100 154 Q110 166 120 160 Q130 166 140 154 Q132 174 120 172 Q108 174 100 154 Z" fill="#7a0f18" opacity=".5"/>
-            <path d="M132 196 L142 238" stroke="#5f0a12" stroke-width="3"/>
-            <path d="M96 122 Q88 150 92 170" stroke="#e88a8a" stroke-width="2" fill="none" opacity=".7"/>
+            <path d="M87 120 Q103 110 120 150 Q137 110 153 120 Q157 152 151 176 Q145 194 149 214 Q155 234 153 254 L87 254 Q85 234 91 214 Q95 194 89 176 Q83 152 87 120 Z" fill="url(#dressGrad)"/>
+            <path d="M87 120 Q103 110 120 150 Q137 110 153 120" stroke="#f0929c" stroke-width="1.8" fill="none" opacity=".8"/>
+            <path d="M120 150 L120 168" stroke="#5f0a12" stroke-width="2"/>
+            <path d="M99 164 Q110 175 120 167 Q130 175 141 164 Q133 183 120 180 Q107 183 99 164 Z" fill="#6d0d16" opacity=".45"/>
+            <path d="M90 208 Q120 216 150 208" stroke="#f5c542" stroke-width="2.5" fill="none" opacity=".85"/>
+            <path d="M133 208 L143 252" stroke="#5f0a12" stroke-width="3"/>
+            <path d="M94 126 Q88 152 92 172" stroke="#f0929c" stroke-width="2" fill="none" opacity=".6"/>
           </g>
 
           <!-- 黒のボレロ／ジャケット: stage==6 -->
           <g id="layer-bolero">
-            <path d="M86 110 Q120 100 154 110 L152 152 Q138 142 128 146 L120 124 L112 146 Q102 142 88 152 Z" fill="#1c1622"/>
-            <path d="M86 112 Q70 142 74 182 Q75 194 84 193 Q91 192 90 180 Q89 148 99 128 Z" fill="#1c1622"/>
-            <path d="M154 112 Q170 142 166 182 Q165 194 156 193 Q149 192 150 180 Q151 148 141 128 Z" fill="#1c1622"/>
-            <path d="M104 110 L120 128 L110 142 L100 116 Z" fill="#332842"/>
-            <path d="M136 110 L120 128 L130 142 L140 116 Z" fill="#332842"/>
-            <circle cx="120" cy="146" r="3" fill="#f5c542"/>
-          </g>
-
-          <!-- バスタオル: stage=0 -->
-          <g id="layer-towel">
-            <path d="M94 130 Q120 120 146 130 L150 242 Q120 252 90 242 Z" fill="#fdf3dc"/>
-            <path d="M94 142 Q120 136 146 142" stroke="#f0dfb6" stroke-width="4" fill="none"/>
-            <path d="M91 226 Q120 235 149 226" stroke="#f0dfb6" stroke-width="3" fill="none"/>
-            <path d="M120 130 L120 142" stroke="#e8cfa0" stroke-width="1.6"/>
+            <path d="M88 116 Q70 134 68 178 Q67 200 76 201 Q85 202 86 186 Q86 152 96 130 Z" fill="#211a2b"/>
+            <path d="M152 116 Q170 134 172 178 Q173 200 164 201 Q155 202 154 186 Q154 152 144 130 Z" fill="#211a2b"/>
+            <path d="M86 112 Q104 102 118 118 L121 148 L109 152 Q100 138 90 148 L82 156 Q80 128 86 112 Z" fill="#211a2b"/>
+            <path d="M154 112 Q136 102 122 118 L119 148 L131 152 Q140 138 150 148 L158 156 Q160 128 154 112 Z" fill="#211a2b"/>
+            <path d="M102 110 L116 124 L107 140 L97 117 Z" fill="#3a2c4e"/>
+            <path d="M138 110 L124 124 L133 140 L143 117 Z" fill="#3a2c4e"/>
+            <path d="M109 151 Q120 157 131 151" stroke="#f5c542" stroke-width="2" fill="none"/>
+            <circle cx="120" cy="155" r="2.6" fill="#f5c542"/>
           </g>
 
           <!-- 顔 -->
           <g id="face">
             <g id="blush" opacity="0">
-              <ellipse cx="98" cy="76" rx="9" ry="6" fill="#f06a8a"/>
-              <ellipse cx="142" cy="76" rx="9" ry="6" fill="#f06a8a"/>
+              <ellipse cx="92" cy="84" rx="12" ry="7" fill="url(#blushGrad)"/>
+              <ellipse cx="148" cy="84" rx="12" ry="7" fill="url(#blushGrad)"/>
+              <path d="M85 79 L93 87 M89 77 L97 85 M81 83 L88 90" stroke="#f2789c" stroke-width="1.6" opacity=".75" stroke-linecap="round"/>
+              <path d="M155 79 L147 87 M151 77 L143 85 M159 83 L152 90" stroke="#f2789c" stroke-width="1.6" opacity=".75" stroke-linecap="round"/>
             </g>
             <g id="face-normal">
-              <ellipse cx="106" cy="64" rx="6" ry="8" fill="#3a2a45"/>
-              <ellipse cx="134" cy="64" rx="6" ry="8" fill="#3a2a45"/>
-              <circle cx="108" cy="61" r="2" fill="#fff"/>
-              <circle cx="136" cy="61" r="2" fill="#fff"/>
-              <path d="M100 54 Q106 51 112 54 M128 54 Q134 51 140 54" stroke="#3a2a45" stroke-width="1.6" fill="none"/>
-              <path d="M114 88 Q120 93 126 88" stroke="#b5566a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+              <path d="M93 51 Q103 46.5 113 51 M127 51 Q137 46.5 147 51" stroke="#8a5f7d" stroke-width="2.2" fill="none" opacity=".85" stroke-linecap="round"/>
+              <g>
+                <ellipse cx="103" cy="69" rx="8" ry="11.5" fill="url(#irisGrad)"/>
+                <ellipse cx="103" cy="73" rx="3.4" ry="5.5" fill="#22103c"/>
+                <path d="M94 65 Q103 55 112 65" stroke="#2e1a38" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+                <path d="M94 65 Q92 69 93 73" stroke="#2e1a38" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                <circle cx="100" cy="63" r="2.9" fill="#fff"/><circle cx="106.5" cy="74" r="1.7" fill="#fff" opacity=".95"/><circle cx="107" cy="60" r="1.1" fill="#fff" opacity=".8"/>
+                <path d="M96 82.5 Q103 85.5 110 82.5" stroke="#e5a58f" stroke-width="1.3" fill="none" opacity=".7"/>
+              </g>
+              <g>
+                <ellipse cx="137" cy="69" rx="8" ry="11.5" fill="url(#irisGrad)"/>
+                <ellipse cx="137" cy="73" rx="3.4" ry="5.5" fill="#22103c"/>
+                <path d="M128 65 Q137 55 146 65" stroke="#2e1a38" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+                <path d="M146 65 Q148 69 147 73" stroke="#2e1a38" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                <circle cx="134" cy="63" r="2.9" fill="#fff"/><circle cx="140.5" cy="74" r="1.7" fill="#fff" opacity=".95"/><circle cx="141" cy="60" r="1.1" fill="#fff" opacity=".8"/>
+                <path d="M130 82.5 Q137 85.5 144 82.5" stroke="#e5a58f" stroke-width="1.3" fill="none" opacity=".7"/>
+              </g>
+              <path d="M121 77 Q119 81 121.5 83" stroke="#dda07e" stroke-width="1.4" fill="none" opacity=".8" stroke-linecap="round"/>
+              <path d="M114.5 90 Q120 95.5 125.5 90" stroke="#bd5370" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+              <ellipse cx="120" cy="96.5" rx="3.6" ry="1.5" fill="#f4a4ae" opacity=".65"/>
             </g>
             <g id="face-flustered" class="hidden-layer">
-              <path d="M100 60 Q106 66 112 62" stroke="#3a2a45" stroke-width="3" fill="none" stroke-linecap="round"/>
-              <path d="M128 62 Q134 66 140 60" stroke="#3a2a45" stroke-width="3" fill="none" stroke-linecap="round"/>
-              <path d="M113 89 Q117 85 121 89 Q125 93 128 88" stroke="#b5566a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+              <path d="M93 48 Q103 42 113 49 M127 49 Q137 42 147 48" stroke="#8a5f7d" stroke-width="2.2" fill="none" opacity=".9" stroke-linecap="round"/>
+              <g>
+                <ellipse cx="103" cy="70" rx="8" ry="11" fill="url(#irisGrad)"/>
+                <ellipse cx="103" cy="74" rx="3" ry="5" fill="#22103c"/>
+                <path d="M94 66 Q103 56 112 66" stroke="#2e1a38" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+                <path d="M94 66 Q92 70 93 74" stroke="#2e1a38" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                <circle cx="100" cy="64" r="2.9" fill="#fff"/><circle cx="106.5" cy="75" r="1.7" fill="#fff" opacity=".95"/>
+                <path d="M96 83 Q103 86 110 83" stroke="#e5a58f" stroke-width="1.3" fill="none" opacity=".7"/>
+              </g>
+              <g>
+                <ellipse cx="137" cy="70" rx="8" ry="11" fill="url(#irisGrad)"/>
+                <ellipse cx="137" cy="74" rx="3" ry="5" fill="#22103c"/>
+                <path d="M128 66 Q137 56 146 66" stroke="#2e1a38" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+                <path d="M146 66 Q148 70 147 74" stroke="#2e1a38" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                <circle cx="134" cy="64" r="2.9" fill="#fff"/><circle cx="140.5" cy="75" r="1.7" fill="#fff" opacity=".95"/>
+                <path d="M130 83 Q137 86 144 83" stroke="#e5a58f" stroke-width="1.3" fill="none" opacity=".7"/>
+              </g>
+              <path d="M121 78 Q119 82 121.5 84" stroke="#dda07e" stroke-width="1.4" fill="none" opacity=".8" stroke-linecap="round"/>
+              <ellipse cx="120" cy="93" rx="3.6" ry="4.6" fill="#9c3a54"/>
+              <ellipse cx="120" cy="95.5" rx="2" ry="1.8" fill="#e87a8d"/>
             </g>
             <g id="face-defeat" class="hidden-layer">
-              <path d="M100 62 L106 66 L100 70 M112 62 L106 66 M140 62 L134 66 L140 70 M128 62 L134 66" stroke="#3a2a45" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-              <ellipse cx="120" cy="90" rx="5" ry="6" fill="#b5566a"/>
-              <path d="M92 48 Q90 58 94 62 Q98 58 92 48 Z" fill="#7ec8e8"/>
+              <path d="M94 50 L112 55 M146 50 L128 55" stroke="#8a5f7d" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M95 59 L111 73 M111 59 L95 73" stroke="#3a2445" stroke-width="2.8" stroke-linecap="round"/>
+              <path d="M129 59 L145 73 M145 59 L129 73" stroke="#3a2445" stroke-width="2.8" stroke-linecap="round"/>
+              <ellipse cx="120" cy="94" rx="5" ry="6.5" fill="#9c3a54"/>
+              <ellipse cx="120" cy="97.5" rx="2.8" ry="2.2" fill="#e87a8d"/>
+              <path d="M79 60 Q73 71 79 77 Q85 71 79 60 Z" fill="#8fd0f0"/>
+              <path d="M161 60 Q167 71 161 77 Q155 71 161 60 Z" fill="#8fd0f0"/>
             </g>
           </g>
 
-          <!-- 前髪：大人の分け目 -->
-          <path id="hair-front" d="M86 60 Q84 24 120 22 Q156 24 154 60 Q150 44 138 46 Q142 52 136 54 Q130 40 120 42 Q106 42 102 54 Q96 52 100 46 Q90 44 86 60 Z" fill="#5a3d68"/>
-          <path d="M86 58 Q82 76 88 88 Q92 76 92 62 Z" fill="#5a3d68"/>
-          <path d="M154 58 Q158 76 152 88 Q148 76 148 62 Z" fill="#5a3d68"/>
-          <!-- 大人の髪飾り：金のバレッタ（リボンは廃止） -->
-          <rect id="hair-barrette" x="142" y="30" width="16" height="5" rx="2.5" fill="#f5c542" transform="rotate(24 150 32)"/>
+          <!-- 前髪＋サイドロック：ふんわりウェーブ -->
+          <g id="hair-front">
+            <path d="M85 44 Q74 84 78 138 Q80 186 72 226 Q86 216 90 176 Q93 120 90 66 Z" fill="url(#hairGrad)"/>
+            <path d="M155 44 Q166 84 162 138 Q160 186 168 226 Q154 216 150 176 Q147 120 150 66 Z" fill="url(#hairGrad)"/>
+            <path d="M81 70 Q77 130 82 190 M159 70 Q163 130 158 190" stroke="#9d7cc0" stroke-width="2.4" fill="none" opacity=".5" stroke-linecap="round"/>
+            <path d="M83 66 Q78 16 120 12 Q162 16 157 66 Q154 46 143 42 Q149 56 138 58 Q137 42 126 40 Q131 52 121 54 Q115 40 105 44 Q97 54 91 52 Q94 42 87 48 Q82 54 83 66 Z" fill="url(#hairGrad)"/>
+            <path d="M94 30 Q120 20 146 30" stroke="#c4a6e8" stroke-width="3" fill="none" opacity=".5" stroke-linecap="round"/>
+            <path d="M120 12 Q124 2 134 4" stroke="#54386e" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <rect id="hair-barrette" x="140" y="30" width="16" height="5" rx="2.5" fill="#f5c542" transform="rotate(24 148 32)"/>
+            <path d="M150 46 C147 41 141 44 150 52 C159 44 153 41 150 46 Z" fill="#ff7aa8"/>
+          </g>
         </svg>
       </div>
       <div id="speech" class="speech">……</div>
@@ -262,7 +350,7 @@
       <li>自分の番にツモった後、いらない牌をクリックして捨てます。</li>
       <li>手牌が「4面子＋1雀頭」「七対子」「国士無双」の形になれば和了（役は不要のアーケード風ルール）。</li>
       <li>ツモ和了・ロン和了どちらも可能。和了すると相手が衣装を1枚失います（全6段階）。</li>
-      <li>負けるとあなたが1枚失います。どちらかが全部失ったら決着（綾音はバスタオル姿まで）。</li>
+      <li>負けるとあなたが1枚失います。どちらかが全部失ったら決着（綾音はトップレス＋ショーツ姿まで）。</li>
       <li>山が尽きたら流局（ノーカウント）で次の局へ。</li>
       <li><b>イカサマアイテム</b>は自分の捨て牌待ちの間に使えます。ただし使用時に一定確率で<b>発覚</b>し、罰としてあなたが1枚脱ぐことに…！</li>
     </ul>
